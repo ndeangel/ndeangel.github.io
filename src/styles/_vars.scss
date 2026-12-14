@@ -10,5 +10,7 @@ $focus: #1e6bd6;   // keyboard focus ring on light backgrounds
 
 // Layout
 $cut: 550px;           // "tablet" breakpoint used by the theme
-$cut-wide: 700px;      // header icons fit on one line from here
+$cut-wide: 700px;      // timeline: cards alternate left/right of the centre line from here
+$cut-narrow: 360px;    // header icons: 6 per row fit from here (4 per row below)
+$cut-icons: 800px;     // header icons: all on one line from here (11 icons = 759px + side margins)
 $content-max: 960px;   // max width of every section

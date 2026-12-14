@@ -77,16 +77,32 @@
   }
 }
 
-// ---- Social / profile icons: 5 per row on small screens, one line from 700 px
-.header-icons {
-  display: grid;
-  grid-template-columns: repeat(5, max-content);
-  justify-content: center;
-  justify-items: center;
-  text-align: center;
+// ---- Social / profile icons
+// One button is 54px wide below $cut and 69px from $cut (glyph + 2 x padding + 2 x border
+// + 2 x margin). Rows are centred and wrap so that the last row is never a lone icon:
+// 11 icons give 4+4+3 on very narrow phones, 6+5 on phones and tablets, one line from
+// $cut-icons. If you add icons, one line needs 69px per icon, so raise $cut-icons.
+$icon-box-sm: 54px;
+$icon-box-lg: 69px;
 
-  @media only screen and (min-width: $cut-wide) {
-    display: flex;
+.header-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 4 * $icon-box-sm;
+  margin: 0 auto;
+
+  @media only screen and (min-width: $cut-narrow) {
+    max-width: 6 * $icon-box-sm;
+  }
+
+  @media only screen and (min-width: $cut) {
+    max-width: 6 * $icon-box-lg;
+  }
+
+  @media only screen and (min-width: $cut-icons) {
+    flex-wrap: nowrap;
+    max-width: none;
   }
 
   a:focus-visible {
